@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — FlashFit{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🌟 NEON BACKGROUND */
+    body {
+        background: #0a0014;
+        color: #fff;
+    }
+
+    /* 🌟 HERO SECTION */
+    .hero {
+        background: linear-gradient(135deg, #1a0030, #0a0014);
+        padding: 120px 0;
+        text-align: center;
+        color: #ff00ff;
+        text-shadow: 0 0 12px #ff00ff;
+    }
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+    }
+    .hero p {
+        font-size: 1.2rem;
+        margin-top: 10px;
+        color: #fff;
+        text-shadow: 0 0 8px #ff00ff;
+    }
+
+    /* SECTION HEADING */
+    .section-heading {
+        text-align: center;
+        font-size: 2.3rem;
+        font-weight: 700;
+        margin-bottom: 40px;
+        color: #ff00ff;
+        text-shadow: 0 0 10px #ff00ff;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+        padding: 50px 15px;
+    }
+
+    .info-box {
+        background: #1a0030;
+        border-radius: 20px;
+        padding: 40px 25px;
+        box-shadow: 0 0 40px rgba(255,0,255,0.2);
+        text-align: center;
+        transition: 0.3s;
+    }
+    .info-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 50px rgba(255,0,255,0.4);
+    }
+
+    .info-box h2 {
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+        color: #ff00ff;
+    }
+
+    .info-box h5 {
+        font-weight: 700;
+        margin-top: 15px;
+        color: #fff;
+    }
+
+    .info-box p {
+        margin-bottom: 10px;
+        color: #fff;
+    }
+
+    .icon {
+        font-size: 1.3rem;
+        margin-right: 8px;
+        color: #ff00ff;
+    }
+
+    .social-icons img {
+    width: 45px;      /* bigger icons */
+    height: 45px;
+    margin: 0 15px;   /* more space */
+    transition: 0.3s;
+}
+
+.social-icons img:hover {
+    transform: scale(1.2);
+}
+
+
+    /* MOBILE OPTIMIZATION */
+    @media (max-width: 768px) {
+        .info-box h2 {
+            font-size: 2rem;
+        }
+        .info-box h5 {
+            font-size: 1rem;
+        }
+        .info-box p {
+            font-size: 0.95rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        
+    }
+        .contact-section {
+            padding: 30px 10px;
+        }
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        footer .social-links a {
+            font-size: 1.3rem;
+            margin: 0 10px;
+            transition: 0.3s ease;
+        }
+        footer .social-links a:hover {
+            color: #fff;
+            transform: scale(1.2);
+        }
+
+        .chat-buttons a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 8px;
+    transition: 0.3s ease;
+}
+
+.chat-buttons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px rgba(255,255,255,0.2);
+}
+
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-12">
+                <div class="info-box">
+
+                    <h2>Contact Us</h2>
+
+                    <h5>📍 Address</h5>
+                    <p><i class="fa fa-location-dot icon"></i> chhattisgarh, India</p>
+
+                    <h5>📞 Phone</h5>
+                    <p><i class="fa fa-phone icon"></i> +91 72******50</p>
+
+                    <h5>📧 Email</h5>
+                    <p><i class="fa fa-envelope icon"></i> shriiishukla@gmail.com</p>
+
+                    <h5>🌐 Follow Us</h5>
+
+                    <!-- ⭐ CHAT WITH US -->
+<div class="chat-buttons" style="margin-top: 20px; text-align:center;">
+
+    <!-- WhatsApp Chat -->
+    <a href="https://www.whatsapp.com/" target="_blank" class="chat-btn" 
+       style="display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:10px;
+              background:#25D366;color:white;text-decoration:none;margin:5px 0;">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+
+    <!-- Instagram DM -->
+    <a href="https://www.instagram.com/shid05._?igsh=OTk0ZzIxa200aTNu" target="_blank" class="chat-btn" 
+       style="display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:10px;
+              background:#E1306C;color:white;text-decoration:none; margin-left:10px;">
+        <i class="fab fa-instagram"></i> Chat on Instagram
+    </a>
+
+</div>
+
+                    <!-- 🌟 SOCIAL ICONS -->
+                     <!-- FOOTER -->
+    <footer>
+        <!-- <p class="brand">All Rights Reserved</p>
+        <p>Designed & Crafted by @Shrii Shukla</p> -->
+        <div class="social-links">
+            <a href="https://instagram.com/" style="color:#E1306C;"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com/" style="color:#1877F2;"><i class="fab fa-facebook"></i></a>
+            <a href="https://youtube.com/" style="color:#FF0000;"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/919876543210" style="color:#25D366;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+                    
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

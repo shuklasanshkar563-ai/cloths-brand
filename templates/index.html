@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}FlashFit — Home{% endblock %}
+
+{% block extra_css %}
+<style>
+/* 🌟 NEON BACKGROUND */
+body {
+    background: #0a0014;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* 🌟 HERO SECTION */
+.hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: linear-gradient(135deg, #1a0030, #0a0014),
+                url('{{ url_for("static", filename="slide1.jpg") }}') center/cover no-repeat;
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 0 0 8px #ff00ff;
+}
+
+/* HERO BUTTON */
+.hero a {
+    padding: 18px 40px;
+    background: #ff00ff;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 15px;
+    box-shadow: 0 0 15px #ff00ff;
+    transition: 0.3s ease;
+}
+
+.hero a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+}
+
+/* SECTION HEADING */
+.section-heading {
+    text-align: center;
+    font-size: clamp(1.8rem, 5vw, 2.3rem);
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+/* ⭐ PRODUCT CARDS */
+.product-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    background: #140021;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px #ff00ff;
+}
+
+.product-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.product-info h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.product-info p {
+    color: #ff00aa;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* VIEW ALL BUTTON */
+.view-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff00ff;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    opacity: 1;
+    transition: 0.3s ease;
+}
+
+.view-btn:hover {
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+}
+
+/* 📱 RESPONSIVE TWEAKS */
+
+/* Tablets & Small Laptops */
+@media (max-width: 768px) {
+    .product-card img { height: 200px; }
+    .hero a { padding: 15px 30px; font-size: 1rem; }
+}
+
+/* Large Phones */
+@media (max-width: 576px) {
+    .product-card img { height: 190px; }
+    .hero { padding: 0 10px; }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+    .hero h1 { font-size: clamp(1.5rem, 6vw, 2rem); }
+    .hero p { font-size: clamp(0.9rem, 4vw, 1rem); }
+    .product-card img { height: 180px; }
+    .view-btn { font-size: 0.75rem; padding: 6px 14px; }
+}
+</style>
+
+{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div>
+        <h1>Style That Speaks</h1>
+        <p>Discover the latest trends crafted for every moment</p>
+        <a href="{{ url_for('collection') }}">Shop Now</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+<!-- ⭐ FEATURED CATEGORIES
+<section class="container py-5">
+    <h2 class="section-heading">Featured Categories</h2>
+    <div class="row text-center g-4">
+        {% set categories = [
+            {'img':'men.jpg','title':'Men'},
+            {'img':'women.jpg','title':'Women'},
+            {'img':'kids.jpg','title':'Kids'},
+            {'img':'ethnic.jpg','title':'ethnic'}
+        ] %}
+        {% for cat in categories %}
+        <div class="col-md-3 col-6">
+            <div class="product-card">
+                <img src="{{ url_for('static', filename='images/' ~ cat.img) }}">
+                <a href="{{ url_for('collection') }}" class="view-btn">View All</a>
+                <div class="product-info"><h4>{{ cat.title }}</h4></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section> -->
+
+<!-- ⭐ BEST SELLERS -->
+<!-- <section class="container py-5">
+    <h2 class="section-heading">Best Sellers</h2>
+    <div class="row g-4">
+        {% set best_sellers = [
+            {'img':'b1.jpg','title':'Premium Hoodie','price':'₹1199'},
+            {'img':'b2.jpg','title':'Classic Denim','price':'₹899'},
+            {'img':'b3.jpg','title':'Women Kurti Set','price':'₹1299'},
+            {'img':'b4.jpg','title':'Kids Winter Jacket','price':'₹699'}
+        ] %}
+        {% for item in best_sellers %}
+        <div class="col-md-3 col-sm-6">
+            <div class="product-card">
+                <img src="{{ url_for('static', filename='slide1.jpg' ~ item.img) }}">
+                <a href="{{ url_for('collection') }}" class="view-btn">View All</a>
+                <div class="product-info">
+                    <h4>{{ item.title }}</h4>
+                    <p>{{ item.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section> -->
+
+<!-- ⭐ OFFERS -->
+<section class="container py-5">
+    <h2 class="section-heading">Special Offers</h2>
+    <div class="product-card p-4 text-center">
+        <h3 style="color:#ff00ff; text-shadow:0 0 10px #ff00ff;">🔥 Festive Sale — Flat 40% OFF</h3>
+        <p>Buy 1 Get 1 Free on selected items</p>
+    </div>
+</section>
+
+<!-- ⭐ QUALITY ASSURANCE -->
+<section class="container py-5">
+    <h2 class="section-heading">Why Shop With Us?</h2>
+    <div class="row text-center g-4">
+        {% set qualities = ['100% Quality Fabric', 'Easy Returns', 'Cash on Delivery'] %}
+        {% for q in qualities %}
+        <div class="col-md-4">
+            <div class="product-card p-3"><h4>{{ q }}</h4></div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ⭐ BRAND STORY -->
+<section class="container py-5">
+    <h2 class="section-heading text-center">Click to Read - Our Story</h2>
+    <a href="{{ url_for('about') }}" style="text-decoration:none;">
+        <div class="product-card p-4 text-center"
+             style="cursor:pointer; transition:0.3s; border-radius:15px;"
+             onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 0 20px #ff00ff55';"
+             onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+            <p style="color:#fff;">
+                Premium Quality Clothing at Affordable Prices — Designed to make you stand out.
+            </p>
+        </div>
+    </a>
+</section>
+
+<!-- ⭐ CUSTOMER REVIEWS -->
+<section class="container py-5">
+    <h2 class="section-heading">Customer Reviews</h2>
+    <div class="row g-4">
+        {% set reviews = [
+            {'text':'"Amazing quality! Totally worth it!"','name':'Priya'},
+            {'text':'"Fast delivery & perfect fit."','name':'Rohan'},
+            {'text':'"Super stylish... I loved the fabric."','name':'Meera'}
+        ] %}
+        {% for r in reviews %}
+        <div class="col-md-4">
+            <div class="product-card p-3">
+                <p>{{ r.text }}</p>
+                <h6>- {{ r.name }}</h6>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ⭐ NEWSLETTER -->
+<section class="container py-5">
+    <div class="product-card p-4 text-center">
+        <h3>Get 10% OFF on your first order!</h3>
+    </div>
+</section>
+
+{% endblock %}

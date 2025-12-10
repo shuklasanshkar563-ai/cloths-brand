@@ -1,0 +1,428 @@
+{% extends "base.html" %}
+
+{% block title %}Collection — FlashFit{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🌟 NEON BACKGROUND */
+    body {
+        background: #0a0014;
+        color: #fff;
+    }
+
+    /* HERO */
+    .collection-hero {
+        background: url('{{ url_for("static", filename="slide1.jpg") }}') center/cover no-repeat;
+        padding: 120px 0;
+        text-align: center;
+        color: #fff;
+    }
+    .collection-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    /* SECTION HEADING */
+    .section-heading {
+        text-align: center;
+        font-size: 2.3rem;
+        font-weight: 700;
+        margin-bottom: 40px;
+        color: #ff00ff;
+        text-shadow: 0 0 10px #ff00ff;
+    }
+
+    /* Category Buttons */
+    .category-btns {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+    .category-btns button {
+        padding: 8px 18px;
+        border: none;
+        background: #ff00c8;
+        color: #fff;
+        border-radius: 25px;
+        transition: 0.3s ease;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    .category-btns button:hover {
+        transform: scale(1.1);
+        background: #e600b8;
+    }
+
+    .product-box img {
+    width: 100%;
+    height: 280px;           /* Fixed uniform height */
+    object-fit: cover;       /* Crop neatly without stretching */
+    border-radius: 10px;
+}
+
+/* Make sure product box is clean & aligned */
+.product-box {
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+}
+
+/* Mobile responsive image sizing */
+@media (max-width: 576px) {
+    .product-box img {
+        height: 220px;
+    }
+}
+
+
+    /* Booking Section */
+    .booking-section {
+        background: linear-gradient(135deg, #1a0030, #0a0014);
+        padding: 80px 0;
+        margin-top: 60px;
+        border-radius: 10px;
+    }
+    .booking-card {
+        background: #140021;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 0 25px rgba(255, 0, 255, 0.2);
+        text-align: center;
+        transition: 0.3s ease;
+    }
+    .booking-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 35px #ff00ff;
+    }
+    .booking-card img {
+        width: 100%;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+    .book-btn {
+        padding: 10px 25px;
+        background: #ff00d4;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        transition: 0.3s ease;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+    }
+    .book-btn:hover {
+        background: #e600c0;
+        transform: scale(1.1);
+        box-shadow: 0 0 15px #ff00ff;
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 768px) {
+        .collection-hero h1 {
+            font-size: 2rem;
+        }
+        .category-btns button {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+        .booking-card h4 {
+            font-size: 1rem;
+        }
+        .book-btn {
+            padding: 8px 18px;
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .collection-hero h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="collection-hero">
+    <h1>Our Collection</h1>
+</section>
+
+<!-- CATEGORY FILTERS -->
+<section class="container text-center mt-5">
+    <div class="category-btns">
+        <button data-category="all">All</button>
+        <button data-category="mens">Men</button>
+        <button data-category="womens">Women</button>
+        <button data-category="kids">Kids</button>
+        <button data-category="trending">Trending</button>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="container mt-4">
+    <div class="row g-4 gallery">
+
+        <div class="col-md-4 col-sm-6 mb-3" data-category="mens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='winter jacket.jpg') }}">
+        <h5>Winter Jacket</h5>
+        <p>Premium warm jacket for men — stylish & comfortable.</p>
+        <span class="price">₹1299</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="mens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='baggy jenes.jpg') }}">
+        <h5>Classic Denim Jeans</h5>
+        <p>High-fit stretchable denim offering modern slim look.</p>
+        <span class="price">₹999</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="mens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='men over size hoddie.jpg') }}">
+        <h5>Men’s Oversized Hoodie</h5>
+        <p>Ultra-soft fleece hoodie giving premium streetwear vibe.</p>
+        <span class="price">₹1199</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="mens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='men cargo pant.jpg') }}">
+        <h5>Men’s Cargo Pants</h5>
+        <p>Multi-pocket cargo with durable stitching and stretch fit.</p>
+        <span class="price">₹1099</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="mens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='formal shirt.jpg') }}">
+        <h5>Formal Slim-Fit Shirt</h5>
+        <p>Wrinkle-free premium shirt ideal for office or events.</p>
+        <span class="price">₹899</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='women kurti.jpg') }}">
+        <h5>Women Kurti Set</h5>
+        <p>Elegant cotton kurti with matching pants for festive look.</p>
+        <span class="price">₹1399</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='flora maxi.jpg') }}">
+        <h5>Floral Maxi Dress</h5>
+        <p>Flowy stylish dress perfect for outings and parties.</p>
+        <span class="price">₹1299</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='women jacket.jpg') }}">
+        <h5>Women’s Denim Jacket</h5>
+        <p>Classic fit denim jacket with premium finish.</p>
+        <span class="price">₹1199</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='women plazo.jpg') }}">
+        <h5>Women Palazzo Set</h5>
+        <p>Soft rayon palazzo set with breathable fabric.</p>
+        <span class="price">₹999</span>
+    </div>
+</div>
+
+
+        <div class="col-md-4 col-sm-6 mb-3" data-category="kids">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='kids.jpg') }}">
+        <h5>Kids Winter Jacket</h5>
+        <p>Warm and lightweight jacket perfect for winter.</p>
+        <span class="price">₹699</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="kids">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='kids2.jpg') }}">
+        <h5>Kids Jogger Pants</h5>
+        <p>Soft stretch joggers made for everyday comfort.</p>
+        <span class="price">₹399</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="kids">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='kids3.jpg') }}">
+        <h5>Kids Printed T-shirt</h5>
+        <p>Colorful fun prints with ultra-soft cotton feel.</p>
+        <span class="price">₹299</span>
+    </div>
+</div>
+
+
+        <div class="col-md-4 col-sm-6 mb-3" data-category="trending">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='crop top.jpg') }}">
+        <h5>crop top</h5>
+        <p>Trendy street-style oversized T-shirt with premium print.</p>
+        <span class="price">₹599</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="trending">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='classic jenes.jpg') }}">
+        <h5>Baggy Cargo Pants</h5>
+        <p>Loose-fit baggy cargo perfect for streetwear look.</p>
+        <span class="price">₹899</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="trending">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='night suit.jpg') }}">
+        <h5>Graphic Hoodie</h5>
+        <p>Premium graphic hoodie with heavy cotton fabric.</p>
+        <span class="price">₹1299</span>
+    </div>
+</div>
+
+
+       <div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='sarrie.jpg') }}">
+        <h5>Women saree</h5>
+        <p>A saree that speaks elegance without a word.</p>
+        <span class="price">₹1399</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='sarrie2.jpg') }}">
+        <h5>womens saree</h5>
+        <p>A drape as unforgettable as your celebration.</p>
+        <span class="price">₹1299</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='women plazo2.jpg') }}">
+        <h5>WWomen’s Plazoo</h5>
+        <p>Classic fit with soft stretch fabric-Comfort in Every Fold..</p>
+        <span class="price">₹1199</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='women slim shirt.jpg') }}">
+        <h5>Women’s Slim Fit Shirts</h5>
+        <p>Elegance in every contour.</p>
+        <span class="price">₹999</span>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+    <div class="product-box">
+        <img src="{{ url_for('static', filename='party dress.jpg') }}">
+        <h5>Party Dress</h5>
+        <p>Party-perfect glamour in every stitch..</p>
+        <span class="price">₹1999</span>
+    </div>
+</div>
+
+
+        <div class="col-md-4 col-sm-6 mb-3" data-category="womens">
+            <img src="{{ url_for('static', filename='women coat.jpg') }}" alt="Men Collection">
+            <h5>Women black coat</h5>
+        <p>Bold. Sophisticated. Unmissable.</p>
+        <span class="price">₹999</span>
+        </div>
+        <!-- <div class="col-md-4 col-sm-6 mb-3" data-category="men">
+            <img src="{{ url_for('static', filename='.jpg') }}" alt="Men Collection">
+        </div> -->
+        <!-- <div class="col-md-4 col-sm-6 mb-3" data-category="mens">
+            <img src="{{ url_for('static', filename='men2.jpg') }}" alt="Men Collection">
+        </div> -->
+
+    </div>
+</section>
+
+<!-- ⭐⭐ BOOKING SECTION ⭐⭐ -->
+<section class="booking-section container mt-5">
+    <h2 class="section-heading">Book Outfits for Events</h2>
+
+    <div class="row g-4">
+        <!-- Wedding -->
+        <div class="col-md-4 col-sm-6 mb-3">
+            <div class="booking-card">
+                <!-- <img src="{{ url_for('static', filename='wedding.jpg') }}" alt="Wedding Outfits"> -->
+                <h4>Wedding Outfits</h4>
+                <a href="{{ url_for('contact') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+
+        <!-- Parties -->
+        <div class="col-md-4 col-sm-6 mb-3">
+            <div class="booking-card">
+                <!-- <img src="{{ url_for('static', filename='party.jpg') }}" alt="Party Outfits"> -->
+                <h4>Party Outfits</h4>
+                <a href="{{ url_for('contact') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+
+        <!-- Events -->
+        <div class="col-md-4 col-sm-6 mb-3">
+            <div class="booking-card">
+                <!-- <img src="{{ url_for('static', filename='event.jpg') }}" alt="Event Outfits"> -->
+                <h4>Event Special Outfits</h4>
+                <a href="{{ url_for('contact') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // CATEGORY FILTERING
+    const buttons = document.querySelectorAll('.category-btns button');
+    const items = document.querySelectorAll('.gallery [data-category]');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const cat = btn.dataset.category;
+            items.forEach(item => {
+                if (cat === 'all' || item.dataset.category === cat) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
