@@ -9,7 +9,7 @@ def home():
         ("Instagram", "https://instagram.com/", "#E1306C", "fab fa-instagram"),
         ("Facebook", "https://facebook.com/", "#1877F2", "fab fa-facebook"),
         ("YouTube", "https://youtube.com/", "#FF0000", "fab fa-youtube"),
-        ("WhatsApp", "https://wa.me/919876543210", "#25D366", "fab fa-whatsapp")
+        ("WhatsApp", "https://www.wastapp.com/", "#25D366", "fab fa-whatsapp")
     ]
     return render_template('index.html', hero_image=hero_img, social_links=social_links)
 
